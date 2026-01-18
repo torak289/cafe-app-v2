@@ -4,6 +4,7 @@ import 'package:cafeapp_v2/enum/app_states.dart';
 import 'package:cafeapp_v2/services/auth_service.dart';
 import 'package:cafeapp_v2/services/database_service.dart';
 import 'package:cafeapp_v2/utils/cafeapp_utils.dart';
+import 'package:cafeapp_v2/widgets/favourite_button.dart';
 import 'package:cafeapp_v2/widgets/map/markers/rating_popup.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating/flutter_rating.dart';
@@ -75,15 +76,25 @@ class CafeOverview extends StatelessWidget {
                           ),
                         ),
                       Center(
-                        child: Text(
-                          displayCafe.name != null
-                              ? displayCafe.name!
-                              : "NO NAME",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                          ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            SizedBox(
+                              width: 32,
+                              height: 32,
+                            ),
+                            Text(
+                              displayCafe.name != null
+                                  ? displayCafe.name!
+                                  : "NO NAME",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            FavouriteButton(),
+                          ],
                         ),
                       ),
                       Padding(
